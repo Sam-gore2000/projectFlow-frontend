@@ -1,0 +1,27 @@
+.goals-page { max-width: 1200px; }
+.goals-tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+.goals-tab { padding: 8px 18px; font-size: 13px; background: none; border: none; color: var(--text-muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.15s; font-weight: 500; }
+.goals-tab:hover { color: var(--text-primary); }
+.goals-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.goals-toolbar { display: flex; gap: 8px; margin-bottom: 14px; }
+.goals-table { overflow: hidden; padding: 0; }
+.goals-table-head { display: grid; grid-template-columns: 3fr 120px 180px 130px 150px 80px; gap: 0; padding: 10px 16px; background: var(--bg-card2); border-bottom: 1px solid var(--border); font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.goals-row { display: grid; grid-template-columns: 3fr 120px 180px 130px 150px 80px; gap: 0; padding: 12px 16px; align-items: center; border-bottom: 1px solid var(--border); font-size: 13px; transition: background 0.1s; }
+.goals-row:last-child { border-bottom: none; }
+.goals-row:hover { background: var(--bg-hover); }
+.goals-row-name { display: flex; align-items: flex-start; gap: 10px; }
+.goals-row-icon { font-size: 18px; flex-shrink: 0; }
+.goals-name { font-size: 13px; font-weight: 500; }
+.goals-desc { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.goals-progress-cell { display: flex; align-items: center; gap: 8px; }
+.goals-bar { flex: 1; height: 6px; }
+.goals-pct { font-size: 12px; color: var(--text-muted); min-width: 30px; text-align: right; }
+.goals-period { font-size: 12px; color: var(--text-secondary); }
+.goals-owner { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-secondary); }
+.goals-actions { display: flex; gap: 4px; opacity: 0; transition: opacity 0.12s; }
+.goals-row:hover .goals-actions { opacity: 1; }
+.goals-empty { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 48px 24px; text-align: center; }
+.goals-empty-icon { font-size: 48px; opacity: 0.2; }
+.goals-empty-title { font-size: 16px; font-weight: 600; color: var(--text-secondary); }
+.goals-empty-desc { font-size: 13px; color: var(--text-muted); max-width: 320px; }
+@media (max-width: 900px) { .goals-table-head, .goals-row { grid-template-columns: 2fr 100px 140px 1fr; } .goals-table-head span:nth-child(4), .goals-row:nth-child(n) > span:nth-child(4) { display: none; } }
