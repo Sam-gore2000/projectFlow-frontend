@@ -1,24 +1,44 @@
 .profile-page { max-width: 900px; }
-.profile-grid { display: grid; grid-template-columns: 1fr 280px; gap: 16px; margin-top: 16px; }
-.profile-main { display: flex; flex-direction: column; gap: 14px; }
-.profile-sidebar { display: flex; flex-direction: column; gap: 14px; }
+.profile-layout { display: grid; grid-template-columns: 260px 1fr; gap: 16px; margin-top: 4px; }
+.profile-left { display: flex; flex-direction: column; gap: 14px; }
+.profile-right { display: flex; flex-direction: column; gap: 0; }
+
 .profile-avatar-card { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 24px; text-align: center; }
-.profile-avatar-big { width: 72px; height: 72px; border-radius: 50%; background: var(--accent-dim); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 700; }
-.profile-name-big { font-size: 18px; font-weight: 700; }
-.profile-email-big { font-size: 13px; color: var(--text-secondary); }
-.role-badge-big { display: inline-block; padding: 3px 12px; border-radius: 4px; font-size: 12px; font-weight: 600; background: var(--accent-dim); color: var(--accent); margin-top: 4px; }
-.profile-tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--border); }
-.tab-btn { padding: 8px 16px; font-size: 13px; font-weight: 500; background: none; border: none; color: var(--text-secondary); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.15s; }
-.tab-btn:hover { color: var(--text-primary); }
-.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
-.perf-snapshot { }
-.snap-score { font-size: 46px; font-weight: 800; color: var(--accent); font-family: 'JetBrains Mono', monospace; }
-.snap-score span { font-size: 18px; color: var(--text-muted); }
-.snap-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-.snap-stat { text-align: center; padding: 10px; background: var(--bg-secondary); border-radius: var(--radius-sm); }
-.snap-stat-value { font-size: 18px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
-.snap-stat-label { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
-.info-list { display: flex; flex-direction: column; gap: 0; }
-.info-row { display: flex; justify-content: space-between; font-size: 13px; padding: 8px 0; border-bottom: 1px solid var(--border); }
-.info-row:last-child { border-bottom: none; }
-.info-row span:first-child { color: var(--text-muted); }
+.profile-avatar-wrap { position: relative; margin-bottom: 4px; }
+.profile-avatar-img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); }
+.profile-avatar-placeholder { width: 88px; height: 88px; border-radius: 50%; background: linear-gradient(135deg,var(--accent),var(--purple)); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 800; border: 3px solid var(--border); }
+.profile-avatar-edit-btn { position: absolute; bottom: 0; right: 0; background: var(--accent); border: 2px solid var(--bg-card); color: #fff; border-radius: 50%; width: 28px; height: 28px; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.15s; }
+.profile-avatar-edit-btn:hover { transform: scale(1.1); }
+.profile-name { font-size: 16px; font-weight: 700; }
+.profile-email { font-size: 12px; color: var(--text-secondary); }
+.profile-role-badge { display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+.profile-role-badge.role-admin { background: var(--danger-bg); color: var(--danger); }
+.profile-role-badge.role-manager { background: var(--info-bg); color: var(--info); }
+.profile-role-badge.role-employee { background: var(--success-bg); color: var(--success); }
+.profile-avatar-hint { font-size: 11px; color: var(--success); background: var(--success-bg); padding: 5px 10px; border-radius: var(--radius-sm); margin-top: 4px; }
+
+.profile-perf-card { }
+.profile-perf-score { font-size: 40px; font-weight: 900; text-align: center; margin-bottom: 12px; }
+.profile-perf-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.profile-perf-stat { text-align: center; padding: 10px; background: var(--bg-card2); border-radius: var(--radius-sm); border: 1px solid var(--border); }
+.profile-perf-val { font-size: 18px; font-weight: 800; }
+.profile-perf-lbl { font-size: 10px; color: var(--text-muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.04em; }
+
+.profile-tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+.profile-tab { padding: 8px 18px; font-size: 13px; font-weight: 500; background: none; border: none; color: var(--text-muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.15s; }
+.profile-tab:hover { color: var(--text-primary); }
+.profile-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+.profile-form-card { }
+.profile-photo-upload { display: flex; align-items: center; gap: 14px; padding: 14px; background: var(--bg-card2); border: 1px dashed var(--border-light); border-radius: var(--radius); cursor: pointer; margin-bottom: 18px; transition: border-color 0.15s; }
+.profile-photo-upload:hover { border-color: var(--accent); }
+.profile-photo-preview { flex-shrink: 0; }
+.profile-photo-placeholder { width: 60px; height: 60px; border-radius: 50%; background: var(--accent-dim); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; }
+.profile-photo-text { flex: 1; }
+.profile-photo-label { font-size: 13px; font-weight: 600; }
+.profile-photo-hint { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+@media (max-width: 768px) {
+  .profile-layout { grid-template-columns: 1fr; }
+  .profile-left { order: -1; }
+}

@@ -15,6 +15,10 @@ import GoalsPage from './pages/GoalsPage.jsx';
 import MyTasksPage from './pages/MyTasksPage.jsx';
 import PerformancePage from './pages/PerformancePage.jsx';
 import InboxPage from './pages/InboxPage.jsx';
+import ProfilePage from './pages/ProfilePage.jsx';
+import UsersPage from './pages/UsersPage.jsx';
+import TodoPage from './pages/TodoPage.jsx';
+import ThemePage from './pages/ThemePage.jsx';
 
 const ProtectedRoute = ({ children }) => {
   const { isAuthenticated } = useAuth();
@@ -24,6 +28,12 @@ const PublicRoute = ({ children }) => {
   const { isAuthenticated } = useAuth();
   return isAuthenticated ? <Navigate to="/home" replace /> : children;
 };
+const AdminRoute = ({ children }) => {
+  const { isAuthenticated, isAdmin, isManager } = useAuth();
+  if (!isAuthenticated) return <Navigate to="/login" replace />;
+  if (!isAdmin && !isManager) return <Navigate to="/home" replace />;
+  return children;
+};
 
 export default function App() {
   return (
@@ -32,19 +42,21 @@ export default function App() {
       <Route path="/register" element={<PublicRoute><RegisterPage /></PublicRoute>} />
       <Route path="/" element={<ProtectedRoute><Layout /></ProtectedRoute>}>
         <Route index element={<Navigate to="/home" replace />} />
-        <Route path="home"           element={<HomePage />} />
-        <Route path="inbox"          element={<InboxPage />} />
-        <Route path="dashboard"      element={<DashboardPage />} />
-        <Route path="my-tasks"       element={<MyTasksPage />} />
-        <Route path="projects"       element={<ProjectsPage />} />
-        <Route path="projects/:id"   element={<ProjectDetailPage />} />
+        <Route path="home"               element={<HomePage />} />
+        <Route path="inbox"              element={<InboxPage />} />
+        <Route path="dashboard"          element={<DashboardPage />} />
+        <Route path="my-tasks"           element={<MyTasksPage />} />
+        <Route path="todos"              element={<TodoPage />} />
+        <Route path="projects"           element={<ProjectsPage />} />
+        <Route path="projects/:id"       element={<ProjectDetailPage />} />
         <Route path="projects/:id/board" element={<ProjectDetailPage />} />
         <Route path="projects/:id/chat"  element={<ChatPage />} />
-        <Route path="calendar"       element={<CalendarPage />} />
-        <Route path="goals"          element={<GoalsPage />} />
-        <Route path="performance"    element={<PerformancePage />} />
-        <Route path="profile"        element={<DashboardPage />} />
-        <Route path="users"          element={<DashboardPage />} />
+        <Route path="calendar"           element={<CalendarPage />} />
+        <Route path="goals"              element={<GoalsPage />} />
+        <Route path="performance"        element={<PerformancePage />} />
+        <Route path="profile"            element={<ProfilePage />} />
+        <Route path="theme"              element={<ThemePage />} />
+        <Route path="users"              element={<AdminRoute><UsersPage /></AdminRoute>} />
       </Route>
       <Route path="*" element={<Navigate to="/home" replace />} />
     </Routes>

@@ -126,7 +126,7 @@ export default function HomePage() {
                       <span className="home-task-proj">◫ {t.project_name}</span>
                       {t.due_date && (
                         <span className={`home-task-date ${overdueTasks.includes(t)?'overdue':''}`}>
-                          📅 {fmtDate(t.due_date)}
+                           {fmtDate(t.due_date)}
                         </span>
                       )}
                     </div>
@@ -173,10 +173,10 @@ export default function HomePage() {
         {/* ── Stats Row ── */}
         <div className="home-stats-row">
           {[
-            { label:'Total Projects',  value: stats?.total_projects||0,  icon:'◫', color:'var(--accent)' },
-            { label:'My Open Tasks',   value: upcomingTasks.length,       icon:'✓', color:'var(--info)' },
-            { label:'Overdue',         value: overdueTasks.length,        icon:'⚠', color:'var(--danger)' },
-            { label:'Completed',       value: completedTasks.length,      icon:'🎉',color:'var(--success)' },
+            { label:'Total Projects',  value: stats?.total_projects||0,  icon:'', color:'#fff' },
+            { label:'My Open Tasks',   value: upcomingTasks.length,       icon:'', color:'#fff' },
+            { label:'Overdue',         value: overdueTasks.length,        icon:'', color:'#fff' },
+            { label:'Completed',       value: completedTasks.length,      icon:'',color:'#fff' },
           ].map(s => (
             <div key={s.label} className="home-stat-card card" onClick={() => { if(s.label!=='Total Projects') { setTaskTab(s.label==='Completed'?'completed':s.label==='Overdue'?'overdue':'upcoming'); } else navigate('/projects'); }}>
               <div className="home-stat-icon" style={{color:s.color}}>{s.icon}</div>

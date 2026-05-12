@@ -118,7 +118,7 @@ export default function MyTasksPage() {
         ))}
       </div>
 
-      <div className="myt-toolbar">
+      <div className="myt-toolbar" style={{border:'1px solid #3a3d3f'}}>
         <button className="btn btn-primary btn-sm" onClick={() => { setCreateSection('Recently assigned'); setShowCreateModal(true); }}>
           + Add task
         </button>

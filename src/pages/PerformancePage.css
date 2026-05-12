@@ -88,3 +88,75 @@
 .perf-my-stat-lbl { font-size:10px; color:var(--text-muted); margin-top:2px; white-space:nowrap; }
 .ai-btn-sm { background:linear-gradient(135deg,var(--accent),var(--purple)); color:#fff; border:none; font-weight:600; font-size:13px; flex-shrink:0; }
 .ai-btn-sm:hover { filter:brightness(1.1); transform:translateY(-1px); }
+
+/* ── Separate Performance Buttons ── */
+.perf-improve-btn {
+  background: linear-gradient(135deg, #f97316, #ef4444);
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  padding: 8px 18px;
+  font-size: 13px;
+}
+.perf-improve-btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(249,115,22,0.35);
+}
+
+.ai-agent-btn {
+  background: linear-gradient(135deg, var(--accent), var(--purple));
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  padding: 8px 18px;
+  font-size: 13px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: var(--transition);
+}
+.ai-agent-btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px var(--accent-dim);
+}
+
+/* ── Separate Performance buttons ── */
+.perf-improve-btn {
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  padding: 8px 18px;
+  font-size: 13px;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s;
+}
+.perf-improve-btn:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(245,158,11,0.35);
+}
+
+.ai-agent-open-btn {
+  background: linear-gradient(135deg, var(--accent), var(--purple));
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  padding: 8px 18px;
+  font-size: 13px;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.ai-agent-open-btn:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(79,142,247,0.35);
+}

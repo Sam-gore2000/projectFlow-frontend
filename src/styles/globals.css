@@ -2,21 +2,21 @@
 
 /* ────── DARK THEME ────── */
 [data-theme="dark"], :root {
-  --bg-app:           #0f1117;
-  --bg-sidebar:       #161b27;
-  --bg-sidebar-hover: #1e2535;
-  --bg-sidebar-active:#253045;
-  --bg-main:          #0f1117;
-  --bg-card:          #161b27;
-  --bg-card2:         #1a2030;
-  --bg-input:         #1e2535;
-  --bg-hover:         #1e2535;
-  --bg-modal:         #161b27;
-  --border:           #252d3d;
-  --border-light:     #2e3a50;
-  --text-primary:     #e8ecf4;
-  --text-secondary:   #8895aa;
-  --text-muted:       #4a5568;
+  --bg-app:           #111315;
+  --bg-sidebar:       #1e2021;
+  --bg-sidebar-hover: #252829;
+  --bg-sidebar-active:#2c2f31;
+  --bg-main:          #111315;
+  --bg-card:          #24282c;
+  --bg-card2:         #1e2225;
+  --bg-input:         #1a1c1e;
+  --bg-hover:         #2a2d30;
+  --bg-modal:         #24282c;
+  --border:           #3a3d3f;
+  --border-light:     #44474a;
+  --text-primary:     #e6e7e8;
+  --text-secondary:   #a9a9aa;
+  --text-muted:       #6a6d70;
   --text-inverse:     #0f1117;
   --accent:           #4f8ef7;
   --accent-hover:     #3a7ef0;
@@ -96,7 +96,7 @@
 
 /* ────── Reset ────── */
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html,body,#root { height:100%; font-family:'Inter',sans-serif; font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased; background:var(--bg-app); color:var(--text-primary); }
+html,body,#root { height:100%; font-family:"Poppins", sans-serif!important; font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased; background:var(--bg-app); color:var(--text-primary); }
 ::-webkit-scrollbar { width:5px; height:5px; }
 ::-webkit-scrollbar-track { background:transparent; }
 ::-webkit-scrollbar-thumb { background:var(--border-light); border-radius:3px; }
@@ -123,6 +123,7 @@ input,textarea,select { font-family:inherit; }
 .btn-create:hover { filter:brightness(1.1); transform:translateY(-1px); box-shadow:0 4px 16px var(--accent-dim); }
 
 /* ────── Cards ────── */
+.todo-stat-card {font-family:"Poppins", sans-serif;}
 .card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:16px; }
 .card-hover { transition:var(--transition); }
 .card-hover:hover { border-color:var(--accent-dim); box-shadow:var(--shadow-sm); transform:translateY(-1px); }
@@ -201,3 +202,5 @@ select.form-input { cursor:pointer; }
 
 /* ────── Responsive ────── */
 @media (max-width:768px) { .modal{padding:16px;} .page-title{font-size:18px;} }
+
+

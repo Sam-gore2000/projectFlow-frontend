@@ -15,8 +15,12 @@ export const AuthProvider = ({ children }) => {
     return data;
   }, []);
 
-  const register = useCallback(async (form) => {
-    const { data } = await api.post('/auth/register', form);
+  const register = useCallback(async (formData) => {
+    // formData can be FormData object (with avatar) or plain object
+    const isFormData = formData instanceof FormData;
+    const { data } = await api.post('/auth/register', formData, 
+      isFormData ? { headers: { 'Content-Type': 'multipart/form-data' } } : {}
+    );
     localStorage.setItem('pf_token', data.token);
     localStorage.setItem('pf_user', JSON.stringify(data.user));
     setToken(data.token); setUser(data.user);

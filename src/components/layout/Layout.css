@@ -104,3 +104,86 @@
   .topbar-search { max-width: 200px; }
   .search-kbd { display: none; }
 }
+
+.sidebar-avatar-img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid var(--border-light); }
+
+/* ── Navbar Theme Buttons ── */
+.topbar-theme-btn {
+  background: var(--bg-card2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  width: 34px; height: 34px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+.topbar-theme-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+  transform: translateY(-1px);
+}
+
+.topbar-customize-btn {
+  background: var(--bg-card2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  width: 34px; height: 34px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+.topbar-customize-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+  transform: translateY(-1px);
+}
+
+/* ── Topbar Icon Buttons (Theme + Customize) ── */
+.topbar-icon-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-hover);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.18s;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.topbar-icon-btn:hover {
+  background: var(--bg-sidebar-active);
+  color: var(--text-primary);
+  border-color: var(--accent);
+}
+.topbar-icon-inner { font-size: 15px; line-height: 1; }
+.topbar-icon-label { font-size: 10px; font-weight: 600; letter-spacing: 0.03em; }
+
+.theme-mode-btn:hover { border-color: var(--warning); color: var(--warning); background: rgba(255,179,71,0.08); }
+.customize-btn:hover  { border-color: var(--accent);  color: var(--accent);  background: var(--accent-dim); }
+
+.topbar-divider {
+  width: 1px;
+  height: 28px;
+  background: var(--border);
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+.notif-icon-btn {
+  flex-direction: row;
+  position: relative;
+  padding: 7px 10px;
+}
+.topbar-icon-inner img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}

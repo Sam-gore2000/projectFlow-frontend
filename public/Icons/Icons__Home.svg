@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 20 20">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#linear-gradient);
+        fill-rule: evenodd;
+      }
+    </style>
+    <linearGradient id="linear-gradient" x1="6.16" y1="16.71" x2="16.59" y2="4.57" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e6e7e8"/>
+      <stop offset="1" stop-color="#a9a9aa"/>
+    </linearGradient>
+  </defs>
+  <path class="cls-1" d="M9.37,2.26c.35-.35.91-.35,1.26,0l5.33,5.33,1.78,1.78c.35.35.35.91,0,1.26-.35.35-.91.35-1.26,0l-.26-.26v5.85c0,.98-.8,1.78-1.78,1.78h-2.67c-.49,0-.89-.4-.89-.89v-2.67h-1.78v2.67c0,.49-.4.89-.89.89h-2.67c-.98,0-1.78-.8-1.78-1.78v-5.85l-.26.26c-.35.35-.91.35-1.26,0-.35-.35-.35-.91,0-1.26l1.78-1.78,5.33-5.33Z"/>
+</svg>

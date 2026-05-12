@@ -21,7 +21,7 @@
 .myt-section-name { font-size: 13px; font-weight: 600; flex: 1; }
 .myt-section-count { font-size: 12px; color: var(--text-muted); background: var(--bg-hover); padding: 1px 7px; border-radius: 999px; }
 
-.myt-row { display: grid; grid-template-columns: 3fr 120px 160px 100px 120px; gap: 0; padding: 8px 16px; align-items: center; border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.1s; font-size: 13px; }
+.myt-row { display: grid; grid-template-columns: 3fr 120px 160px 100px 120px; gap: 0; padding: 8px 16px; align-items: center;  cursor: pointer; transition: background 0.1s; font-size: 13px; }
 .myt-row:last-child { border-bottom: none; }
 .myt-row:hover { background: var(--bg-hover); }
 .myt-row.selected { background: var(--accent-dim); }

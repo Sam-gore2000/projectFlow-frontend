@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 import api from '../utils/api.jsx';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line, PieChart, Pie, Cell } from 'recharts';
 import './PerformancePage.css';
+import AIAgentChat from '../components/AIAgentChat.jsx';
 
 const PIE_COLORS = ['#4a5568','#4f8ef7','#a78bfa','#10d9a8'];
 
@@ -11,8 +12,9 @@ export default function PerformancePage() {
   const { user, isAdmin, isManager } = useAuth();
   const [viewingId, setViewingId]   = useState(null);
   const [period, setPeriod]         = useState('weekly');
+  const [showAIChat, setShowAIChat]     = useState(false);
   const [showCoaching, setShowCoaching] = useState(false);
-  const [coaching, setCoaching]     = useState(null);
+  const [coaching, setCoaching]         = useState(null);
   const [coachLoading, setCoachLoading] = useState(false);
 
   // Always load own perf first
@@ -35,19 +37,30 @@ export default function PerformancePage() {
     enabled: isAdmin || isManager,
   });
 
+
+
+  const myPerf   = myPerfData?.performance;
+  // Show selected member's perf in the detail card, else show own
+  const viewPerf = viewingId ? memberPerfData?.performance : myPerf;
+
   const loadCoaching = async () => {
     setShowCoaching(true); setCoachLoading(true); setCoaching(null);
     try {
       const { data } = await api.get('/performance/coaching');
       setCoaching(data.coaching);
     } catch {
-      setCoaching({ performance_score:0, summary:'Failed to load. Please try again.', issues:[{type:'error',text:'Server error'}], suggestions:[], roadmap:[], tasks_assigned:0, tasks_completed:0, completion_rate:0, overdue_tasks:0 });
+      setCoaching({
+        performance_score: myPerf?.performance_score || 0,
+        summary: 'Unable to load coaching data. Please try again.',
+        issues: [{ type:'error', text:'Server error. Please try again.' }],
+        suggestions: [], roadmap: [],
+        tasks_assigned: myPerf?.tasks_assigned || 0,
+        tasks_completed: myPerf?.tasks_completed || 0,
+        completion_rate: myPerf?.completion_rate || 0,
+        overdue_tasks: myPerf?.overdue_tasks || 0,
+      });
     } finally { setCoachLoading(false); }
   };
-
-  const myPerf   = myPerfData?.performance;
-  // Show selected member's perf in the detail card, else show own
-  const viewPerf = viewingId ? memberPerfData?.performance : myPerf;
   const team     = teamData?.team || [];
 
   const trendData = (viewPerf?.trend||[]).map(t => ({ day: String(t.day||'').slice(5), completed: parseInt(t.completed)||0 }));
@@ -61,7 +74,7 @@ export default function PerformancePage() {
       {/* ── Header ── */}
       <div className="perf-header">
         <div>
-          <h1 className="page-title">📊 Performance Analytics</h1>
+          <h1 className="page-title"> Performance Analytics</h1>
           <p className="page-subtitle">
             {viewingId ? `Viewing: ${team.find(m=>m.id===viewingId)?.name||'Team Member'}` : `My Performance — ${user.name}`}
           </p>
@@ -74,8 +87,11 @@ export default function PerformancePage() {
           {viewingId && (isAdmin||isManager) && (
             <button className="btn btn-secondary btn-sm" onClick={()=>setViewingId(null)}>← My report</button>
           )}
-          <button className="btn ai-btn" onClick={loadCoaching}>
-            🚀 Improve My Performance
+          <button className="btn perf-improve-btn" onClick={loadCoaching}>
+             Improve My Performance
+          </button>
+          <button className="btn ai-agent-open-btn" onClick={() => setShowAIChat(true)}>
+             AI Advice
           </button>
         </div>
       </div>
@@ -100,9 +116,9 @@ export default function PerformancePage() {
               </div>
             ))}
           </div>
-          <button className="btn btn-primary ai-btn-sm" onClick={loadCoaching}>
-            🤖 AI Advice
-          </button>
+          {/* <button className="btn ai-agent-open-btn" onClick={() => setShowAIChat(true)}>
+             AI Advice
+          </button> */}
         </div>
       )}
 
@@ -251,12 +267,12 @@ export default function PerformancePage() {
         </div>
       )}
 
-      {/* ── AI Coaching Modal ── */}
+      {/* ── Improve My Performance Modal ── */}
       {showCoaching && (
         <div className="modal-overlay" onClick={e=>e.target===e.currentTarget&&setShowCoaching(false)}>
           <div className="modal modal-lg">
             <div className="modal-header">
-              <h2 className="modal-title">🤖 AI Performance Coach — {user.name}</h2>
+              <h2 className="modal-title"> Improve My Performance</h2>
               <button className="btn btn-ghost btn-icon" onClick={()=>setShowCoaching(false)}>✕</button>
             </div>
             {coachLoading ? (
@@ -274,24 +290,26 @@ export default function PerformancePage() {
                     <div key={l} className="coaching-stat"><div className="coaching-stat-val">{v}</div><div className="coaching-stat-lbl">{l}</div></div>
                   ))}
                 </div>
-                <div className="coaching-section">
-                  <h4 className="coaching-sec-title">🔍 Analysis</h4>
-                  {coaching.issues.map((x,i)=>(
-                    <div key={i} className={`issue-row issue-${x.type}`}>
-                      <span>{x.type==='error'?'❌':x.type==='warning'?'⚠️':x.type==='success'?'✅':'ℹ️'}</span>
-                      <span>{x.text}</span>
-                    </div>
-                  ))}
-                </div>
-                {coaching.suggestions.length>0 && (
+                {coaching.issues?.length>0 && (
                   <div className="coaching-section">
-                    <h4 className="coaching-sec-title">💡 Personalised Suggestions</h4>
+                    <h4 className="coaching-sec-title">🔍 Analysis</h4>
+                    {coaching.issues.map((x,i)=>(
+                      <div key={i} className={`issue-row issue-${x.type}`}>
+                        <span>{x.type==='error'?'❌':x.type==='warning'?'⚠️':x.type==='success'?'✅':'ℹ️'}</span>
+                        <span>{x.text}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {coaching.suggestions?.length>0 && (
+                  <div className="coaching-section">
+                    <h4 className="coaching-sec-title"> Personalised Suggestions</h4>
                     {coaching.suggestions.map((s,i)=>(
                       <div key={i} className="suggestion-row"><span className="sug-num">{i+1}</span><span>{s}</span></div>
                     ))}
                   </div>
                 )}
-                {coaching.roadmap.length>0 && (
+                {coaching.roadmap?.length>0 && (
                   <div className="coaching-section">
                     <h4 className="coaching-sec-title">🗓 2-Week Improvement Roadmap</h4>
                     {coaching.roadmap.map((r,i)=>(
@@ -307,6 +325,15 @@ export default function PerformancePage() {
           </div>
         </div>
       )}
+
+      {/* ── AI Agent Chat ── */}
+      {showAIChat && (
+        <AIAgentChat
+          perfData={myPerf}
+          onClose={() => setShowAIChat(false)}
+        />
+      )}
+
     </div>
   );
 }

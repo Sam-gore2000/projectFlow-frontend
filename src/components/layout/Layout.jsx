@@ -5,6 +5,30 @@ import { useTheme } from '../../context/ThemeContext.jsx';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import api from '../../utils/api.jsx';
 import './Layout.css';
+const calendar = "/Icons/Icons__Calendar.svg";
+const home = "/Icons/Icons__Home.svg";
+const inbox = "/Icons/Icons__Inbox.svg";
+const goal = "/Icons/Icons__Goals.svg";
+const performance = "/Icons/Icons__Performances.svg";
+const task = "/Icons/Icons__Task List.svg";
+const todo = "/Icons/Icons__Todo List.svg";
+const project = "/Icons/Icons__Browse Project.svg";
+const user = "/Icons/Icons__Manage Users.svg";
+const light = "/Icons/Icons__Light Mode.svg";
+const dark = "/Icons/Icons__Dark Mode.svg";
+const customize = "/Icons/Icons__Customize.svg";
+
+
+
+
+
+
+
+
+
+
+
+const API_BASE = 'http://localhost:5000';
 
 export default function Layout() {
   const { user, logout, isAdmin, isManager } = useAuth();
@@ -102,27 +126,28 @@ export default function Layout() {
 
         {/* Main nav */}
         <nav className="sidebar-nav">
-          <SidebarLink to="/home" icon="⌂" label="Home" sidebarOpen={sidebarOpen} />
-          <SidebarLink to="/inbox" icon="🔔" label="Inbox" badge={unreadCount} sidebarOpen={sidebarOpen} />
+          <SidebarLink to="/home" icon={home} label="Home" sidebarOpen={sidebarOpen} />
+          <SidebarLink to="/inbox" icon={inbox} label="Inbox" badge={unreadCount} sidebarOpen={sidebarOpen} />
         </nav>
 
         <div className="sidebar-section-label">{sidebarOpen ? 'MY WORK' : ''}</div>
         <nav className="sidebar-nav">
-          <SidebarLink to="/my-tasks" icon="✓" label="My tasks" sidebarOpen={sidebarOpen} />
-          <SidebarLink to="/calendar" icon="📅" label="Calendar" sidebarOpen={sidebarOpen} />
-          <SidebarLink to="/goals" icon="🎯" label="Goals" sidebarOpen={sidebarOpen} />
-          <SidebarLink to="/performance" icon="📊" label="Performance" sidebarOpen={sidebarOpen} />
+         <SidebarLink to="/my-tasks" icon={task} label="My tasks" sidebarOpen={sidebarOpen} />
+<SidebarLink to="/calendar" icon={calendar} label="Calendar" sidebarOpen={sidebarOpen} />
+<SidebarLink to="/goals" icon={goal} label="Goals" sidebarOpen={sidebarOpen} />
+<SidebarLink to="/performance" icon={performance} label="Performance" sidebarOpen={sidebarOpen} />
 
-          {/* ToDo */}
-          <button className={`sidebar-item ${showTodo ? 'active' : ''}`} onClick={() => setShowTodo(v => !v)}>
-            <span className="sidebar-item-icon">📝</span>
+          {/* ToDo - click to open page, or toggle mini panel */}
+          <NavLink to="/todos" className={({isActive}) => `sidebar-item ${isActive ? 'active' : ''}`}>
+            <span className="sidebar-item-icon">
+             <img src={todo} alt="ToDos" /></span>
             {sidebarOpen && (
               <span className="sidebar-item-label">
-                My ToDos
+               ToDos
                 {pendingTodos > 0 && <span className="sidebar-badge">{pendingTodos}</span>}
               </span>
             )}
-          </button>
+          </NavLink>
 
           {/* ToDo Panel */}
           {showTodo && sidebarOpen && (
@@ -157,7 +182,7 @@ export default function Layout() {
         {!sidebarOpen && <div className="sidebar-section-label"></div>}
 
         <nav className="sidebar-nav">
-          <SidebarLink to="/projects" icon="◫" label="Browse projects" sidebarOpen={sidebarOpen} />
+          <SidebarLink to="/projects" icon={project} label="Browse projects" sidebarOpen={sidebarOpen} />
           {projects.slice(0, 6).map((p, i) => (
             <button key={p.id}
               className={`sidebar-item project-item ${location.pathname.includes(`/projects/${p.id}`) ? 'active' : ''}`}
@@ -173,7 +198,7 @@ export default function Layout() {
           <>
             {sidebarOpen && <div className="sidebar-section-label">ADMIN</div>}
             <nav className="sidebar-nav">
-              <SidebarLink to="/users" icon="👥" label="Manage Users" sidebarOpen={sidebarOpen} />
+              <SidebarLink to="/users"  label="Manage Users" sidebarOpen={sidebarOpen} />
             </nav>
           </>
         )}
@@ -181,14 +206,18 @@ export default function Layout() {
         {/* Footer */}
         <div className="sidebar-footer">
           {/* Theme toggle */}
-          <button className="sidebar-item theme-toggle" onClick={toggleTheme}>
-            <span className="sidebar-item-icon">{isDark ? '☀️' : '🌙'}</span>
-            {sidebarOpen && <span className="sidebar-item-label">{isDark ? 'Light mode' : 'Dark mode'}</span>}
-          </button>
+         {/*  <NavLink to="/theme" className={({isActive}) => `sidebar-item ${isActive ? 'active' : ''}`}>
+            <span className="sidebar-item-icon">🎨</span>
+            {sidebarOpen && <span className="sidebar-item-label">Customize</span>}
+          </NavLink>
+          */} 
 
           {/* Profile */}
           <button className="sidebar-item profile-btn" onClick={() => navigate('/profile')}>
-            <div className="avatar avatar-sm sidebar-avatar">{initials}</div>
+            {user?.avatar
+              ? <img src={`${API_BASE}${user.avatar}`} alt="avatar" className="sidebar-avatar-img" />
+              : <div className="avatar avatar-sm sidebar-avatar">{initials}</div>
+            }
             {sidebarOpen && (
               <div className="profile-info">
                 <div className="profile-name">{user?.name}</div>
@@ -219,11 +248,40 @@ export default function Layout() {
             </div>
           </div>
           <div className="topbar-right">
-            <button className="btn btn-ghost btn-icon" title="Notifications" onClick={() => navigate('/inbox')}>
-              🔔{unreadCount > 0 && <span className="notif-badge">{unreadCount}</span>}
+            {/* Dark/Light mode toggle */}
+            <button
+              className="topbar-icon-btn theme-mode-btn"
+              onClick={toggleTheme}
+              title={isDark ? 'Switch to Light mode' : 'Switch to Dark mode'}
+            >
+              <span className="topbar-icon-inner"><img src={isDark ? light : dark} alt="Mode" /></span>
+              <span className="topbar-icon-label">{isDark ? 'Light' : 'Dark'}</span>
             </button>
+
+            {/* Customize theme */}
+            <button
+              className="topbar-icon-btn customize-btn"
+              onClick={() => navigate('/theme')}
+              title="Customize theme colors"
+            >
+              <span className="topbar-icon-inner"><img src={customize} alt="" /></span>
+              <span className="topbar-icon-label">Theme</span>
+            </button>
+
+            <div className="topbar-divider"></div>
+
+            {/* Notifications */}
+            <button className="topbar-icon-btn notif-icon-btn" title="Notifications" onClick={() => navigate('/inbox')}>
+              <span className="topbar-icon-inner">🔔</span>
+              {unreadCount > 0 && <span className="notif-badge">{unreadCount}</span>}
+            </button>
+
+            {/* Avatar */}
             <button className="topbar-avatar-btn" onClick={() => navigate('/profile')}>
-              <div className="avatar avatar-sm">{initials}</div>
+              {user?.avatar
+                ? <img src={`${API_BASE}${user.avatar}`} alt="avatar" className="sidebar-avatar-img" />
+                : <div className="avatar avatar-sm">{initials}</div>
+              }
             </button>
           </div>
         </header>
@@ -240,7 +298,11 @@ export default function Layout() {
 function SidebarLink({ to, icon, label, badge, sidebarOpen }) {
   return (
     <NavLink to={to} className={({isActive}) => `sidebar-item ${isActive ? 'active' : ''}`}>
-      <span className="sidebar-item-icon">{icon}</span>
+      
+      <span className="sidebar-item-icon">
+        {icon && <img src={icon} alt={label} />}
+      </span>
+
       {sidebarOpen && (
         <span className="sidebar-item-label">
           {label}
