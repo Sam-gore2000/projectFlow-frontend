@@ -461,7 +461,7 @@ function TodoModal({ todo, onClose, onSaved }) {
           )}
           <div style={{display:'flex',gap:'8px',justifyContent:'flex-end',marginTop:'14px'}}>
             <button type="button" className="btn btn-secondary" onClick={onClose}>Cancel</button>
-            <button type="submit" className="btn btn-primary" disabled={loading}>
+            <button type="submit" className="btn btn-primary" disabled={loading}>       
               {loading ? <><span className="spinner"></span>Saving...</> : (todo ? 'Update Task' : 'Add Task')}
             </button>
           </div>
