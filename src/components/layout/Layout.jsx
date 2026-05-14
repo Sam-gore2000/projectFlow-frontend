@@ -173,12 +173,12 @@ export default function Layout() {
         </nav>
 
         {/* Projects section */}
-        {(isAdmin || isManager) && sidebarOpen && (
+        {/* {(isAdmin || isManager) && sidebarOpen && (
           <div className="sidebar-section-label">
             PROJECTS
             <button className="sidebar-section-btn" onClick={() => navigate('/projects')}>+</button>
           </div>
-        )}
+        )} */}
         {!sidebarOpen && <div className="sidebar-section-label"></div>}
 
         <nav className="sidebar-nav">
