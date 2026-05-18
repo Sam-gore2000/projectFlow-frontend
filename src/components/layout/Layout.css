@@ -182,8 +182,3 @@
   position: relative;
   padding: 7px 10px;
 }
-.topbar-icon-inner img {
-  width: 20px;
-  height: 20px;
-  object-fit: contain;
-}

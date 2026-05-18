@@ -32,8 +32,8 @@
 .todo-card { padding:0; overflow:hidden; transition:all 0.2s; cursor:default; animation:fadeIn 0.2s ease; }
 .todo-card:hover { transform:translateY(-2px); box-shadow:var(--shadow); }
 .todo-card.todo-done { opacity:0.6; }
-/* .todo-card.todo-overdue { border-color:var(--danger); }fvz */
-/* .tc-priority-bar { height:3px; background:var(--pri-color); transition:width 0.3s; } */
+.todo-card.todo-overdue { border-color:var(--danger); }
+.tc-priority-bar { height:3px; background:var(--pri-color); transition:width 0.3s; }
 .tc-top { display:flex; align-items:flex-start; gap:10px; padding:14px 14px 10px; }
 .tc-check { width:20px; height:20px; border-radius:50%; border:2px solid var(--border-light); background:none; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:11px; color:#fff; transition:all 0.2s; margin-top:1px; }
 .tc-check.checked { background:var(--success); border-color:var(--success); animation:checkPop 0.25s ease; }

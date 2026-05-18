@@ -16,7 +16,7 @@ const CATEGORY_COLOR = {
   Work:'#4f8ef7', Personal:'#a78bfa', Urgent:'#ff5e7a',
   Learning:'#10d9a8', Health:'#84cc16', Finance:'#f59e0b', Other:'#8b949e'
 };
-const CAT_ICONS = { Work:'', Personal:'', Urgent:'', Learning:'', Health:'', Finance:'', Other:'' };
+const CAT_ICONS = { Work:'💼', Personal:'🧑', Urgent:'🚨', Learning:'📚', Health:'💪', Finance:'💰', Other:'📌' };
 
 const isOverdue = (t) => t.due_date && !t.is_done && new Date(t.due_date) < new Date();
 const formatDate = (d) => {
@@ -88,7 +88,7 @@ export default function TodoPage() {
       if (diffH <= 0 && diffH > -1) {
         notifiedRef.current.add(t.id + '_overdue');
         if (Notification.permission === 'granted') {
-          new Notification(` Overdue: ${t.title}`, {
+          new Notification(`🚨 Overdue: ${t.title}`, {
             body: `This task was due today. Please complete it!`,
             icon: '/favicon.ico',
           });
@@ -118,13 +118,13 @@ export default function TodoPage() {
       {/* ── Header ── */}
       <div className="todo-header">
         <div>
-          <h1 className="page-title"> My ToDos</h1>
+          <h1 className="page-title">📝 My ToDos</h1>
           <p className="page-subtitle">{pendingCount} pending · {completedCount} done · {overdueCount > 0 ? <span style={{color:'var(--danger)'}}>{overdueCount} overdue</span> : '0 overdue'}</p>
         </div>
         <div className="todo-header-actions">
           <div className="todo-view-toggle">
             <button className={`tvt-btn ${view==='list'?'active':''}`} onClick={()=>setView('list')}>☰ List</button>
-            <button className={`tvt-btn ${view==='dashboard'?'active':''}`} onClick={()=>setView('dashboard')}>Dashboard</button>
+            <button className={`tvt-btn ${view==='dashboard'?'active':''}`} onClick={()=>setView('dashboard')}>📊 Dashboard</button>
           </div>
           <button className="btn btn-primary" onClick={()=>{setEditTodo(null);setShowModal(true);}}>
             + Add Task
@@ -135,10 +135,10 @@ export default function TodoPage() {
       {/* ── Stats mini row ── */}
       <div className="todo-stats-row">
         {[
-          { label:'Total',      value: todos.length,    icon:'', color:'#fff',   click:()=>setFilterStatus('all') },
-          { label:'Pending',    value: pendingCount,    icon:'', color:'#fff',     click:()=>setFilterStatus('pending') },
-          { label:'Completed',  value: completedCount,  icon:'', color:'#fff',  click:()=>setFilterStatus('completed') },
-          { label:'Overdue',    value: overdueCount,    icon:'', color:'#fff',   click:()=>setFilterStatus('overdue') },
+          { label:'Total',      value: todos.length,    icon:'📋', color:'var(--accent)',   click:()=>setFilterStatus('all') },
+          { label:'Pending',    value: pendingCount,    icon:'⏳', color:'var(--info)',     click:()=>setFilterStatus('pending') },
+          { label:'Completed',  value: completedCount,  icon:'✅', color:'var(--success)',  click:()=>setFilterStatus('completed') },
+          { label:'Overdue',    value: overdueCount,    icon:'🚨', color:'var(--danger)',   click:()=>setFilterStatus('overdue') },
         ].map(s => (
           <div key={s.label} className={`todo-stat-card card card-hover ${filterStatus===s.label.toLowerCase()?'active-stat':''}`} onClick={s.click} style={{'--stat-color':s.color}}>
             <div className="tsc-icon">{s.icon}</div>
@@ -178,7 +178,7 @@ export default function TodoPage() {
             <div className="page-loading"><div className="spinner"></div></div>
           ) : filtered.length === 0 ? (
             <div className="empty-state card" style={{padding:'48px'}}>
-              <div className="empty-state-icon"></div>
+              <div className="empty-state-icon">📝</div>
               <div className="empty-state-title">No tasks found</div>
               <div className="empty-state-desc">
                 {todos.length === 0 ? 'Add your first task to get started!' : 'Try adjusting your filters'}
@@ -241,7 +241,7 @@ function TodoCard({ todo, onToggle, onEdit, onDelete }) {
             </span>
             {dateStr && (
               <span className={`tc-date ${overdue?'overdue':dateStr==='Today'?'today':''}`}>
-                 {dateStr}
+                📅 {dateStr}
               </span>
             )}
           </div>
@@ -270,7 +270,7 @@ function DashboardView({ stats, todos }) {
       <div className="td-charts">
         {/* Completion trend */}
         <div className="card td-chart-card">
-          <h3 className="td-chart-title"> Tasks Completed (Last 7 Days)</h3>
+          <h3 className="td-chart-title">📈 Tasks Completed (Last 7 Days)</h3>
           {trendData.length > 0 ? (
             <ResponsiveContainer width="100%" height={200}>
               <LineChart data={trendData}>
@@ -286,7 +286,7 @@ function DashboardView({ stats, todos }) {
 
         {/* By category */}
         <div className="card td-chart-card">
-          <h3 className="td-chart-title"> Tasks by Category</h3>
+          <h3 className="td-chart-title">📂 Tasks by Category</h3>
           {catData.length > 0 ? (
             <ResponsiveContainer width="100%" height={200}>
               <BarChart data={catData} barSize={10}>
@@ -303,7 +303,7 @@ function DashboardView({ stats, todos }) {
 
         {/* Priority donut */}
         <div className="card td-chart-card">
-          <h3 className="td-chart-title"> By Priority</h3>
+          <h3 className="td-chart-title">🎯 By Priority</h3>
           {priData.length > 0 ? (
             <>
               <ResponsiveContainer width="100%" height={160}>
@@ -331,7 +331,7 @@ function DashboardView({ stats, todos }) {
       {/* Upcoming + Productivity */}
       <div className="td-bottom">
         <div className="card">
-          <h3 className="td-chart-title" style={{marginBottom:'14px'}}> Upcoming Tasks</h3>
+          <h3 className="td-chart-title" style={{marginBottom:'14px'}}>⏰ Upcoming Tasks</h3>
           {upcomingTodos.length === 0 ? (
             <div style={{color:'var(--text-muted)',fontSize:'13px',padding:'12px 0'}}>No upcoming tasks with due dates</div>
           ) : upcomingTodos.map(t => {
@@ -352,7 +352,7 @@ function DashboardView({ stats, todos }) {
         </div>
 
         <div className="card td-productivity-card">
-          <h3 className="td-chart-title" style={{marginBottom:'16px'}}> Productivity Score</h3>
+          <h3 className="td-chart-title" style={{marginBottom:'16px'}}>🏆 Productivity Score</h3>
           <div className="td-prod-ring">
             {(() => {
               const pct = todos.length > 0 ? Math.round((todos.filter(t=>t.is_done).length / todos.length) * 100) : 0;
@@ -431,11 +431,11 @@ function TodoModal({ todo, onClose, onSaved }) {
           </div>
           <div className="todo-modal-grid">
             <div className="form-group">
-              <label className="form-label"> Due Date</label>
+              <label className="form-label">📅 Due Date</label>
               <input type="date" className="form-input" value={form.due_date} onChange={e=>setForm({...form,due_date:e.target.value})} />
             </div>
             <div className="form-group">
-              <label className="form-label"> Priority</label>
+              <label className="form-label">🎯 Priority</label>
               <select className="form-input" value={form.priority} onChange={e=>setForm({...form,priority:e.target.value})}>
                 {PRIORITIES.map(p=><option key={p}>{p}</option>)}
               </select>
@@ -461,7 +461,7 @@ function TodoModal({ todo, onClose, onSaved }) {
           )}
           <div style={{display:'flex',gap:'8px',justifyContent:'flex-end',marginTop:'14px'}}>
             <button type="button" className="btn btn-secondary" onClick={onClose}>Cancel</button>
-            <button type="submit" className="btn btn-primary" disabled={loading}>       
+            <button type="submit" className="btn btn-primary" disabled={loading}>
               {loading ? <><span className="spinner"></span>Saving...</> : (todo ? 'Update Task' : 'Add Task')}
             </button>
           </div>

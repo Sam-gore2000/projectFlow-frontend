@@ -74,7 +74,7 @@ export default function PerformancePage() {
       {/* ── Header ── */}
       <div className="perf-header">
         <div>
-          <h1 className="page-title"> Performance Analytics</h1>
+          <h1 className="page-title">📊 Performance Analytics</h1>
           <p className="page-subtitle">
             {viewingId ? `Viewing: ${team.find(m=>m.id===viewingId)?.name||'Team Member'}` : `My Performance — ${user.name}`}
           </p>
@@ -88,10 +88,10 @@ export default function PerformancePage() {
             <button className="btn btn-secondary btn-sm" onClick={()=>setViewingId(null)}>← My report</button>
           )}
           <button className="btn perf-improve-btn" onClick={loadCoaching}>
-             Improve My Performance
+            🚀 Improve My Performance
           </button>
           <button className="btn ai-agent-open-btn" onClick={() => setShowAIChat(true)}>
-             AI Advice
+            🤖 AI Advice
           </button>
         </div>
       </div>
@@ -116,9 +116,9 @@ export default function PerformancePage() {
               </div>
             ))}
           </div>
-          {/* <button className="btn ai-agent-open-btn" onClick={() => setShowAIChat(true)}>
-             AI Advice
-          </button> */}
+          <button className="btn ai-agent-open-btn" onClick={() => setShowAIChat(true)}>
+            🤖 AI Advice
+          </button>
         </div>
       )}
 
@@ -272,7 +272,7 @@ export default function PerformancePage() {
         <div className="modal-overlay" onClick={e=>e.target===e.currentTarget&&setShowCoaching(false)}>
           <div className="modal modal-lg">
             <div className="modal-header">
-              <h2 className="modal-title"> Improve My Performance</h2>
+              <h2 className="modal-title">🚀 Improve My Performance</h2>
               <button className="btn btn-ghost btn-icon" onClick={()=>setShowCoaching(false)}>✕</button>
             </div>
             {coachLoading ? (
@@ -303,7 +303,7 @@ export default function PerformancePage() {
                 )}
                 {coaching.suggestions?.length>0 && (
                   <div className="coaching-section">
-                    <h4 className="coaching-sec-title"> Personalised Suggestions</h4>
+                    <h4 className="coaching-sec-title">💡 Personalised Suggestions</h4>
                     {coaching.suggestions.map((s,i)=>(
                       <div key={i} className="suggestion-row"><span className="sug-num">{i+1}</span><span>{s}</span></div>
                     ))}

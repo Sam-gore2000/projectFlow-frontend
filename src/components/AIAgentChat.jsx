@@ -4,91 +4,96 @@ import './AIAgentChat.css';
 
 const QUICK_QUESTIONS = [
   'How can I improve my completion rate?',
-  'Why do I have overdue tasks?',
   'Give me a weekly productivity plan',
-  'How to manage my workload better?',
-  'What are the best productivity techniques?',
-  'How to stop procrastinating on tasks?',
+  'How to deal with overdue tasks?',
+  'Tips to stop procrastinating',
+  'How to manage workload better?',
+  'What should I focus on this week?',
 ];
 
 export default function AIAgentChat({ perfData, onClose }) {
   const p = perfData || {};
 
-  const [messages, setMessages] = useState([{
-    role: 'assistant',
-    content: `👋 Hi ${p.user?.name || 'there'}! I'm your **AI Performance Coach**.
+  const initGreeting = `👋 Hi **${p.user?.name || 'there'}**! I'm your AI Performance Coach.
 
-I can see your current stats:
-- 📊 **Score:** ${p.performance_score ?? '—'}/10
-- ✅ **Completed:** ${p.tasks_completed ?? 0} tasks
-- ⚠️ **Overdue:** ${p.overdue_tasks ?? 0} tasks
-- 📈 **Completion Rate:** ${p.completion_rate ?? 0}%
+📊 **Your current stats:**
+- Score: **${p.performance_score ?? '—'}/10**
+- Completed: **${p.tasks_completed ?? 0}** tasks
+- Overdue: **${p.overdue_tasks ?? 0}** tasks
+- Completion Rate: **${p.completion_rate ?? 0}%**
 
-Ask me anything about improving your productivity, managing tasks, or boosting your performance! 🚀`,
-  }]);
+Ask me anything — productivity, task management, career advice, or anything else! 🚀`;
 
-  const [input, setInput]     = useState('');
-  const [loading, setLoading] = useState(false);
-  const bottomRef             = useRef(null);
-  const inputRef              = useRef(null);
+  const [messages, setMessages]   = useState([{ role: 'assistant', content: initGreeting }]);
+  const [input, setInput]         = useState('');
+  const [loading, setLoading]     = useState(false);
+  const [errorMsg, setErrorMsg]   = useState('');
+  const bottomRef                 = useRef(null);
+  const inputRef                  = useRef(null);
 
   useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [messages]);
   useEffect(() => { inputRef.current?.focus(); }, []);
 
-  const buildSystemPrompt = () =>
-    `You are a highly skilled AI Performance Coach for ProjectFlow, a project management tool. You are friendly, motivating, practical and concise.
+  // System prompt — lets Claude answer freely like ChatGPT, with perf context
+  const buildSystemPrompt = () => `You are a helpful AI assistant and performance coach embedded in ProjectFlow, a project management tool. You can answer ANY question the user asks — not just about performance.
 
-The user you are coaching is: ${p.user?.name || 'Unknown'} (${p.user?.role || 'Employee'})
+The user's name is: ${p.user?.name || 'User'} (${p.user?.role || 'Employee'})
 
-Their CURRENT REAL performance data:
+Their current performance data (use this when relevant):
 - Performance Score: ${p.performance_score ?? 'N/A'}/10
 - Tasks Assigned: ${p.tasks_assigned ?? 0}
 - Tasks Completed: ${p.tasks_completed ?? 0}
 - Tasks In Progress: ${p.tasks_in_progress ?? 0}
-- Tasks In Review: ${p.tasks_in_review ?? 0}
-- Tasks To Do: ${p.tasks_to_do ?? 0}
 - Overdue Tasks: ${p.overdue_tasks ?? 0}
 - Completion Rate: ${p.completion_rate ?? 0}%
 
-Your role:
-- Give specific, actionable advice based on THEIR real numbers above
-- Be like a personal coach — warm, encouraging, honest
-- Keep responses concise (3-5 sentences max unless they ask for a plan)
-- Use bullet points and emojis to make it easy to read
-- Reference their actual stats when relevant
-- Never make up numbers — always use the real data above
-- Always end with a motivating note or actionable next step`;
+Rules:
+- Be conversational, friendly and direct — like ChatGPT or Claude
+- Answer ANY question the user asks, not just performance topics
+- When relevant, reference their actual performance numbers
+- Use markdown formatting (bold, bullets) for clarity
+- Keep answers focused and practical
+- Never refuse to answer or say "I can only help with performance"`;
 
   const sendMessage = async (text) => {
     const userText = (text || input).trim();
     if (!userText || loading) return;
 
-    const userMsg   = { role: 'user', content: userText };
-    const newMsgs   = [...messages, userMsg];
+    setErrorMsg('');
+    const userMsg  = { role: 'user', content: userText };
+    const newMsgs  = [...messages, userMsg];
     setMessages(newMsgs);
     setInput('');
     setLoading(true);
 
     try {
-      // Call our own backend — no CORS, no API key in frontend
+      // Build conversation history (skip the greeting, include everything else)
       const apiMessages = newMsgs
-        .slice(1) // skip greeting
-        .map(m => ({ role: m.role, content: m.content }));
+        .slice(1)                                        // skip greeting
+        .map(m => ({ role: m.role, content: m.content }))
+        .filter(m => m.content?.trim());
 
       const { data } = await api.post('/ai/chat', {
         messages:     apiMessages,
         systemPrompt: buildSystemPrompt(),
       });
 
+      if (!data.success) {
+        throw new Error(data.message || 'AI returned an error');
+      }
+
       setMessages(prev => [...prev, {
         role:     'assistant',
         content:  data.reply,
-        fallback: data.fallback || false,
+        source:   data.source,
       }]);
+
     } catch (err) {
+      const msg = err.response?.data?.message || err.message || 'Network error';
+      setErrorMsg(msg);
       setMessages(prev => [...prev, {
         role:    'assistant',
-        content: `❌ Sorry, something went wrong. Please try again in a moment.\n\nError: ${err.response?.data?.message || err.message || 'Network error'}`,
+        content: `⚠️ Error: ${msg}\n\nPlease check that your backend is running and the API key is set correctly in \`backend/.env\`.`,
         isError: true,
       }]);
     } finally {
@@ -100,16 +105,17 @@ Your role:
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
   };
 
-  const renderMessage = (text) =>
+  const renderMsg = (text) =>
     text
       .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-      .replace(/\*(.*?)\*/g, '<em>$1</em>')
-      .replace(/\n/g, '<br/>');
+      .replace(/\*(.*?)\*/g,     '<em>$1</em>')
+      .replace(/`(.*?)`/g,       '<code style="background:rgba(0,0,0,0.2);padding:1px 5px;border-radius:4px;font-family:monospace;font-size:12px">$1</code>')
+      .replace(/\n/g,            '<br/>');
 
-  const initials = p.user?.name?.split(' ').map(n=>n[0]).join('').slice(0,2) || 'U';
+  const initials = p.user?.name?.split(' ').map(n => n[0]).join('').slice(0, 2) || 'U';
 
   return (
-    <div className="ai-chat-overlay" onClick={e => e.target===e.currentTarget && onClose()}>
+    <div className="ai-chat-overlay" onClick={e => e.target === e.currentTarget && onClose()}>
       <div className="ai-chat-panel">
 
         {/* Header */}
@@ -121,11 +127,13 @@ Your role:
             </div>
             <div>
               <div className="ai-chat-title">AI Performance Coach</div>
-              <div className="ai-chat-subtitle">Smart coaching · Always available</div>
+              <div className="ai-chat-subtitle">Powered by Claude · Ask me anything</div>
             </div>
           </div>
           <div className="ai-chat-header-actions">
-            <button className="ai-clear-btn" onClick={() => setMessages([messages[0]])} title="Clear chat">🗑</button>
+            <button className="ai-clear-btn"
+              onClick={() => { setMessages([{ role:'assistant', content: initGreeting }]); setErrorMsg(''); }}
+              title="Clear chat">🗑</button>
             <button className="ai-close-btn" onClick={onClose}>✕</button>
           </div>
         </div>
@@ -137,26 +145,33 @@ Your role:
             {p.performance_score ?? '—'}/10
           </span>
           <span className="ai-score-sep">·</span>
-          <span>{p.completion_rate ?? 0}% completion</span>
-          <span className="ai-score-sep">·</span>
-          <span style={{color:'var(--danger)'}}>{p.overdue_tasks ?? 0} overdue</span>
+          <span>{p.completion_rate ?? 0}% done</span>
+          {(p.overdue_tasks || 0) > 0 && (
+            <>
+              <span className="ai-score-sep">·</span>
+              <span style={{color:'var(--danger)',fontWeight:600}}>{p.overdue_tasks} overdue</span>
+            </>
+          )}
         </div>
 
         {/* Messages */}
         <div className="ai-chat-messages">
           {messages.map((msg, i) => (
-            <div key={i} className={`ai-msg-row ${msg.role==='user'?'user':'assistant'}`}>
-              {msg.role==='assistant' && <div className="ai-msg-avatar">🤖</div>}
+            <div key={i} className={`ai-msg-row ${msg.role === 'user' ? 'user' : 'assistant'}`}>
+              {msg.role === 'assistant' && (
+                <div className="ai-msg-avatar">🤖</div>
+              )}
               <div className={`ai-msg-bubble ${msg.role==='user'?'user-bubble':'ai-bubble'} ${msg.isError?'error-bubble':''}`}>
-                {msg.fallback && (
-                  <div className="ai-fallback-note">💡 Smart Coach Mode</div>
-                )}
-                <div className="ai-msg-text" dangerouslySetInnerHTML={{ __html: renderMessage(msg.content) }} />
+                <div className="ai-msg-text"
+                  dangerouslySetInnerHTML={{ __html: renderMsg(msg.content) }} />
               </div>
-              {msg.role==='user' && <div className="ai-msg-avatar user-av">{initials}</div>}
+              {msg.role === 'user' && (
+                <div className="ai-msg-avatar user-av">{initials}</div>
+              )}
             </div>
           ))}
 
+          {/* Typing indicator */}
           {loading && (
             <div className="ai-msg-row assistant">
               <div className="ai-msg-avatar">🤖</div>
@@ -167,15 +182,16 @@ Your role:
               </div>
             </div>
           )}
+
           <div ref={bottomRef} />
         </div>
 
-        {/* Quick questions — show until user asks something */}
-        {messages.length <= 1 && (
+        {/* Quick questions — only when chat just started */}
+        {messages.length <= 1 && !loading && (
           <div className="ai-quick-questions">
             <div className="ai-quick-label">Quick questions:</div>
             <div className="ai-quick-list">
-              {QUICK_QUESTIONS.map((q,i) => (
+              {QUICK_QUESTIONS.map((q, i) => (
                 <button key={i} className="ai-quick-btn" onClick={() => sendMessage(q)}>{q}</button>
               ))}
             </div>
@@ -189,14 +205,21 @@ Your role:
               ref={inputRef}
               className="ai-input"
               value={input}
-              onChange={e => setInput(e.target.value)}
+              onChange={e => { setInput(e.target.value); setErrorMsg(''); }}
               onKeyDown={handleKeyDown}
-              placeholder="Ask me anything about your performance..."
+              placeholder="Ask me anything..."
               rows={1}
               disabled={loading}
             />
-            <button className="ai-send-btn" onClick={() => sendMessage()} disabled={loading || !input.trim()}>
-              {loading ? <span className="spinner" style={{width:'16px',height:'16px'}}></span> : '➤'}
+            <button
+              className="ai-send-btn"
+              onClick={() => sendMessage()}
+              disabled={loading || !input.trim()}
+              title="Send (Enter)"
+            >
+              {loading
+                ? <span className="spinner" style={{width:'16px',height:'16px'}}></span>
+                : '➤'}
             </button>
           </div>
           <div className="ai-input-hint">Enter to send · Shift+Enter for new line</div>

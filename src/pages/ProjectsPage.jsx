@@ -70,9 +70,9 @@ export default function ProjectsPage() {
             return (
               <div key={p.id} className="projects-table-row" onClick={() => navigate(`/projects/${p.id}`)}>
                 <div className="proj-row-name">
-                  {/* <div className="proj-row-icon" style={{background:color+'22',border:`2px solid ${color}`}}>
+                  <div className="proj-row-icon" style={{background:color+'22',border:`2px solid ${color}`}}>
                     <span style={{color}}>{p.name[0].toUpperCase()}</span>
-                  </div> */}
+                  </div>
                   <div>
                     <div className="proj-row-title">{p.name}</div>
                     <div className="proj-row-sub">{p.description?.slice(0,50) || ''}</div>
